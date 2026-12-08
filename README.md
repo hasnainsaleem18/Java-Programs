@@ -1,58 +1,32 @@
-# Java Repository Overview
+# Java Programs
 
-This repository contains Java projects that demonstrate various object-oriented programming concepts such as abstract classes, interfaces, GUI development using Swing, inheritance, polymorphism, aggregation, composition, JavaDoc documentation, and JUnit testing.
+Java exercises on object-oriented design, Swing interfaces, unit testing and documentation.
 
 ## Contents
+| Folder | Topic | Example |
+|---|---|---|
+| `Abstract class and Interface/q1` | Interfaces | `MyFlyingBoat` implements `FlyingBoat` and both swims and flies (Maven, Java 21) |
+| `aggregation` | Aggregation | `Employee` receives existing birth and hire `Date` objects |
+| `composition` | Composition | `Employee` creates and owns its birth `Date` |
+| `polymorphism` | Abstract classes, overriding | Payroll hierarchy: salaried, hourly (1.5× over 40 hours), commission, base plus commission |
+| `GUI using SWING/GUI-B` | Swing (IntelliJ GUI Designer) | Student registration form that fills the university email from the roll number |
+| `GUI using SWING/Pharmacy Form` | Swing (NetBeans, Java 21) | Pharmacy billing: add items, running total, receipt dialog |
+| `JunitTesting` | JUnit 5 (Maven, Java 11) | Tests for a fixed-capacity integer `ArrayList` |
+| `javadoc` | JavaDoc | Documented `Inventory` class with generated HTML in `jdocs/` |
 
-### 1. Abstract Class and Interface
+## Run
+Plain Java folders:
+```bash
+cd composition && javac *.java && java EmployeeTest      # same for aggregation
+javac polymorphism/*.java && java polymorphism.PayRollSystemTest   # from the repository root
+```
+Maven projects:
+```bash
+cd JunitTesting && mvn test
+cd "Abstract class and Interface/q1" && mvn compile exec:java
+```
+Open the registration form (`Registration` class) in IntelliJ IDEA and the pharmacy form (`pharmacy` class) in NetBeans.
 
-#### Abstract Class Example
-
-- **Animal abstract class:** Defines basic properties and methods common to all animals.
-- **Derived classes:** Implement specific animals (e.g., Dog, Cat) extending `Animal`.
-
-#### Interface Example
-
-- **Flyable interface:** Defines a `fly()` method.
-- **Bird class:** Implements `Flyable` interface, demonstrating how birds can fly.
-
-### 2. GUI Using Swing
-
-#### Swing GUI Example
-
-- **Calculator GUI:** Implements a basic calculator using Swing components.
-- **Event handling:** Shows how to handle events like button clicks.
-
-### 3. Inheritance and Polymorphism
-
-#### Inheritance and Polymorphism Example
-
-- **Shape hierarchy:** Abstract `Shape` class with subclasses like `Circle`, `Rectangle`.
-- **Polymorphic behavior:** Demonstrates overriding methods like `calculateArea()`.
-
-### 4. Aggregation and Composition
-
-#### Aggregation and Composition Example
-
-- **Car class:** Demonstrates aggregation with `Engine` class.
-- **House class:** Demonstrates composition with `Room` class containing `Furniture`.
-
-### 5. JavaDoc Documentation
-
-#### JavaDoc Example
-
-- **JavaDoc comments:** Used extensively to document classes, methods, and fields.
-- **Generated documentation:** Includes explanations, parameters, return values for methods.
-
-### 6. JUnit Testing
-
-#### JUnit Testing Example
-
-- **Test classes:** Contains JUnit tests for critical methods.
-- **Assertions:** Demonstrates assertions to verify expected outcomes.
-
-
-
-## Author
-
-- Created by HASNAIN SALEEM
+## Notes
+- `PayRollSystemTest` prints the salaried employee only; the other objects are created and left as an exercise.
+- The custom `ArrayList` stores at most one element fewer than the capacity given.
